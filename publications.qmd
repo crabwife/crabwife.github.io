@@ -8,8 +8,6 @@ title: "Publications"
 
 **Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, and Sam Zhang**
 
-Samantha Magid and Sam Zhang contributed equally.
-
 Manuscript in preparation.
 
 This work develops and evaluates scholar-agnostic generative models of scientific productivity, with particular attention to self-excitation, inactivity, rank persistence, and heavy-tailed changes in annual output.
@@ -20,11 +18,11 @@ Manuscript in preparation.
 
 This study asks how limits on communication between neighboring cells affect what a neural cellular automaton can learn to grow from a single seed. It compares one-way messages with query–reply protocols, varying message sizes and bit-flip rates and testing image reconstruction on held-out rotations, translations, and colors.
 
-### The Productivity Garden
+### Scientific Productivity Pipeline
 
 Paper in progress.
 
-This paper uses the garden as a deliberately spare abstraction for the hidden pipeline behind scientific output: projects are planted, develop over uncertain intervals, sometimes die, and occasionally arrive together as a harvest of publications. It treats the metaphor as a testable stochastic mechanism rather than an explanation by analogy. The work will use simulation and comparison with empirical trajectories to ask whether combinations of delay, attrition, and history dependence can account for the shape of scientific careers, and what observable signatures would distinguish those mechanisms.
+This paper models the project pipeline behind scientific output. Projects begin, develop over uncertain intervals, and either end without a publication or produce one. We compare simulations with observed publication trajectories to test how project delays, abandonment, and history dependence shape publication timing and clustering.
 
 ## Preprints
 

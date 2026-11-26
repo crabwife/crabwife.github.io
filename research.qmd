@@ -77,11 +77,11 @@ Separate equations model activity and positive output. Parameters are shared acr
 
 The larger AARC analysis removes the geometric constraint first. An unrestricted split-margin AR(6,6) estimates each lag independently across 113 fields and seven domains, then tests whether those free coefficients recover a geometric shape and whether the compressed model retains held-out performance. This makes geometric memory a hypothesis to test, not a pattern imposed by construction.
 
-## The Productivity Garden
+## Scientific Productivity Pipeline
 
-The reduced models show that history matters, but they do not explain what is being remembered. **The Productivity Garden** is a candidate mechanism: a latent stochastic project-pipeline model in which unfinished projects form a hidden inventory and publications are observable completions.
+The reduced models show that history matters, but they do not explain what is being remembered. **Scientific Productivity Pipeline** is a candidate mechanism: a latent stochastic project-pipeline model in which unfinished projects form a hidden inventory and publications are observable completions.
 
-In the bare model, new projects $N_{t+1}$ enter a latent stock $G_t$. Each unresolved project is harvested with probability $h$, abandoned with probability $d$, or remains in progress:
+In the bare model, new projects $N_{t+1}$ enter a latent stock $G_t$. Each unresolved project produces a publication with probability $h$, abandoned with probability $d$, or remains in progress:
 
 $$
 G_{t+1}=(1-h-d)G_t+N_{t+1},
@@ -89,9 +89,9 @@ G_{t+1}=(1-h-d)G_t+N_{t+1},
 \mathbb{E}[q_{t+1}\mid G_t]=hG_t.
 $$
 
-A project planted $\ell$ years ago then contributes in expectation with weight proportional to $(1-h-d)^\ell$. Geometric memory appears as the observable trace of geometric survival in the hidden pipeline.
+A project started $\ell$ years ago then contributes in expectation with weight proportional to $(1-h-d)^\ell$. Geometric memory appears as the observable trace of geometric survival in the hidden pipeline.
 
-This bare model is a null, not a finished explanation. Current work tests which additional mechanisms are needed to transmit latent pipeline memory into real publication trajectories: repeated project yields, persistent planting, shared harvest shocks, congestion from finite effort, abandonment, and scholar or field heterogeneity. The aim is a falsifiable family of models whose extensions make distinguishable empirical predictions.
+This bare model is a null, not a finished explanation. Current work tests which additional mechanisms are needed to transmit latent pipeline memory into real publication trajectories: repeated project yields, persistent project starts, shared shifts in completion rates, congestion from finite effort, abandonment, and scholar or field heterogeneity. The aim is a falsifiable family of models whose extensions make distinguishable empirical predictions.
 
 The broader mathematical problem is not limited to science: when can a high-dimensional, partially observed production system be represented by a low-dimensional fading-memory state?
 
@@ -102,15 +102,12 @@ The broader mathematical problem is not limited to science: when can a high-dime
 **Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, and Sam Zhang.**<br>
 *Unequal scientific productivity emerges from stochastic temporal processes.*
 
-Samantha Magid and Sam Zhang contributed equally.
-
 An earlier version of the project was presented by Sam Zhang at the 5th International Conference on the Science of Science and Innovation (ICSSI 2026). See the [Publications page](publications.qmd) for current status.
 
 ### Reproducible research code
 
-- [SPAARW follow-up](https://github.com/crabwife/spaarw_followup): random-walk reproduction, model lineage, Chapman--Kolmogorov tests, history-prediction comparisons, SE-Hurdle-S, simulation, and trajectory diagnostics.
+- [DBLP Models Final](https://github.com/crabwife/dblp-models-final) compares generative models of scientific productivity against longitudinal publication data, with simulations, trajectory diagnostics, and figures.
 - [AARC--DBLP comparison](https://github.com/crabwife/AARC-DBLP-comparison): matched 13-year cross-source replication and selection-sensitivity analysis.
-- [Seven productivity models](https://github.com/crabwife/seven_models_shockley): comparative generative-model development and diagnostics.
 - [GitHub profile](https://github.com/crabwife): additional public code, figures, and computational materials.
 
 Restricted AARC data remain on approved UVM systems; public materials contain code and derived results rather than privileged individual-level records.
