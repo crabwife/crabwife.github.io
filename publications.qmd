@@ -4,13 +4,21 @@ title: "Publications"
 
 ## Publications in progress
 
-### Stochastic dynamics can drive large differences in researcher productivity
+### Unequal scientific productivity emerges from stochastic temporal processes
 
-**Sam Zhang, Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset**
+**Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, and Sam Zhang**
+
+Samantha Magid and Sam Zhang contributed equally.
 
 Manuscript in preparation.
 
 This work develops and evaluates scholar-agnostic generative models of scientific productivity, with particular attention to self-excitation, inactivity, rank persistence, and heavy-tailed changes in annual output.
+
+### Learning under bandwidth and reliability constraints in communicating neural cellular automata
+
+Manuscript in preparation.
+
+This study asks how limits on communication between neighboring cells affect what a neural cellular automaton can learn to grow from a single seed. It compares one-way messages with query–reply protocols, varying message sizes and bit-flip rates and testing image reconstruction on held-out rotations, translations, and colors.
 
 ### The Productivity Garden
 
@@ -30,8 +38,10 @@ Talks and presentations will be linked here as they come available.
 
 Posters and conference materials will be added here.
 
-## Software and data
+## Research software
 
-Research code is available on [GitHub](https://github.com/crabwife).
+- The [NCA communication pipeline](https://github.com/crabwife/nca-talkback-project) trains and compares neural cellular automata under different communication protocols, bit budgets, and noise levels.
+- [SLUG](https://github.com/crabwife/slug) turns analysis results in CSV files into LaTeX commands for use in manuscripts.
+- [ABC-SMC](https://github.com/crabwife/Project-Stock-Flow-ABC-SMC) uses approximate Bayesian computation with sequential Monte Carlo to calibrate stochastic project-pipeline models against observed publication patterns.
 
 Replication materials and archived releases will be linked alongside the corresponding manuscripts.

@@ -99,8 +99,10 @@ The broader mathematical problem is not limited to science: when can a high-dime
 
 ### Manuscript in preparation
 
-**Sam Zhang, Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, and Aaron Clauset.**<br>
-*Stochastic dynamics can drive large differences in researcher productivity.*
+**Samantha Magid, Aanjaneya Kumar, Daniel B. Larremore, Aaron Clauset, and Sam Zhang.**<br>
+*Unequal scientific productivity emerges from stochastic temporal processes.*
+
+Samantha Magid and Sam Zhang contributed equally.
 
 An earlier version of the project was presented by Sam Zhang at the 5th International Conference on the Science of Science and Innovation (ICSSI 2026). See the [Publications page](publications.qmd) for current status.
 
@@ -116,6 +118,10 @@ Restricted AARC data remain on approved UVM systems; public materials contain co
 ## Interpretation boundary
 
 The current evidence supports a fading-memory description of scientific productivity. It does not identify a unique causal mechanism, prove that every persistence statistic is exactly geometric, or rule out stable heterogeneity. The purpose of the model sequence is to distinguish those explanations: first establish which observable regularities recur, then determine the smallest latent process capable of producing them jointly.
+
+## Neural cellular automata
+
+This study asks how limits on communication between neighboring cells affect what a neural cellular automaton can learn to grow from a single seed. It compares one-way messages with query–reply protocols, varying message sizes and bit-flip rates and testing image reconstruction on held-out rotations, translations, and colors. See [Publications](publications.qmd) for the manuscript in preparation and [Research software](publications.qmd#research-software) for the code.
 
 ## Methods
 
