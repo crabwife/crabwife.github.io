@@ -82,7 +82,7 @@ Publications and manuscripts are listed on the [Publications](publications.qmd) 
 
 ## Presentations
 
-Presentations, posters, and invited talks will be listed here.
+- **Unequal scientific productivity emerges from stochastic temporal processes.** Accepted for poster presentation at Dynamics Days 2027, La Jolla, California.
 
 ## Technical Skills
 
