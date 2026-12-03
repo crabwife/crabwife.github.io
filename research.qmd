@@ -2,98 +2,19 @@
 title: "Research"
 ---
 
-## Scientific productivity as a partially observed stochastic process
+## Scientific productivity
 
-My current work in the [Science and Humanity Lab](https://vermontcomplexsystems.org/research/group/science-and-humanity-lab/) asks a deliberately narrow question: **what temporal structure is required to explain scientific-productivity trajectories without treating persistent differences among scholars as fixed differences in inherent ability?**
+My work in the [Science and Humanity Lab](https://vermontcomplexsystems.org/research/group/science-and-humanity-lab/) asks how differences in publication output emerge over a research career. I use publication records from computer science and across disciplines to study how earlier activity relates to later output.
 
-Annual publications are observable. The process that generates them is not. Projects begin, compete for limited attention, develop over uncertain intervals, sometimes die, and sometimes arrive together. I therefore study publication counts as sparse observations of a history-dependent stochastic production system.
-
-This work extends [*Scientific Productivity as a Random Walk*](https://arxiv.org/abs/2309.04414). The random-walk account establishes that highly variable individual careers can generate a smooth aggregate trajectory. My follow-up asks whether current annual productivity is itself a sufficient state from which to generate the future.
-
-In the data examined so far, it is not.
-
-## Two empirical settings
-
-The project uses two complementary longitudinal sources:
-
-- **DBLP computer science:** a 21-year baseline for reproducing and extending the original random-walk analysis.
-- **AARC:** more than 92,000 careers and 250,000 observed scientist-years, analyzed across 113 fields and seven broader domains over as many as 13 career years.
-
-The shorter AARC horizon limits long-lag inference, but its disciplinary breadth makes it possible to ask whether memory patterns found in computer science recur across very different research environments. The AARC and DBLP pipelines use matched lag definitions and model classes so that apparent differences are not artifacts of incompatible specifications.
-
-## What the trajectories show
-
-### Productivity has two margins
-
-A zero-publication year and a low positive-publication year are not the same event. I separate:
-
-1. the **extensive margin**, whether a scholar publishes at all; and
-2. the **intensive margin**, how much a scholar publishes conditional on publishing.
-
-This distinction changes the career-age story. The probability of remaining active falls sharply, while average output among active scholars eventually rises. A decline in unconditional mean productivity can therefore conceal two opposing processes: fewer scholars publishing, but greater output among those who do.
-
-### Several forms of persistence decay approximately geometrically
-
-Across activity, positive output, rank, hot states, and recurrence, dependence on the past weakens smoothly with lag. A useful descriptive approximation is
-
-$$
-\operatorname{Stat}(t,\ell) \approx A\phi^{\ell}, \qquad 0<\phi<1.
-$$
-
-Selected AARC summaries are:
-
-| Persistence measure | Fitted decay $\phi$ | Descriptive $R^2$ |
-|---|---:|---:|
-| Activity / extensive margin | 0.436 | 0.989 |
-| Positive output / intensive margin | 0.690 | 0.975 |
-| Entry-rank persistence | 0.812 | 0.995 |
-| Active-endpoint rank persistence | 0.968 | 0.997 |
-| Activity mutual information | 0.734 | 0.997 |
-| State recurrence | 0.767 | 0.994 |
-
-These decay parameters belong to different statistics and should not be read as a single common effect size. The $R^2$ values summarize curve shape in-sample, not predictive performance. Geometric decay is the dominant first-order pattern, but stretched exponentials and other alternatives remain part of the model comparison.
-
-### Inactivity has duration dependence
-
-Re-entry becomes substantially less likely as an inactive run lengthens. In the current AARC analysis, each additional inactive year reduces the odds of return by about 52% ($\hat\gamma=-0.735$); after roughly two consecutive inactive years, the state begins to resemble an absorbing one. This is stronger structure than a model with a single, memoryless restart probability can express.
-
-## Reduced models: remembering without scholar-specific traits
-
-The DBLP follow-up compares random walks, autoregressions, hurdle models, and self-exciting models against the same trajectory-level diagnostics. The central result is not that stochastic explanation fails. It is that a first-order state representation is too small.
-
-In DBLP, the empirical two-step Chapman--Kolmogorov discrepancy is about 0.128, compared with a first-order Markov-null 95% upper bound near 0.062. Adding productivity history improves held-out predictions across one-, two-, and five-year horizons. A stagewise first-order hurdle model nearly erases terminal rank persistence; the history-dependent model recovers it.
-
-### SE-Hurdle-S
-
-**SE-Hurdle-S** is a scholar-agnostic self-exciting hurdle model. It keeps the immediately preceding year explicit and compresses the earlier trajectory into an exponentially weighted history:
-
-$$
-H_t=
-\frac{\sum_{k=0}^{t-2}\rho^{\,t-2-k}\log(1+q_k)}
-{\sum_{k=0}^{t-2}\rho^{\,t-2-k}}.
-$$
-
-Separate equations model activity and positive output. Parameters are shared across scholars within a career stage; the model does not assign each scholar a fixed latent quality. In the current DBLP fit, cross-validation selects $\hat\rho=0.6664$, corresponding to a memory half-life of about 1.71 years.
-
-The larger AARC analysis removes the geometric constraint first. An unrestricted split-margin AR(6,6) estimates each lag independently across 113 fields and seven domains, then tests whether those free coefficients recover a geometric shape and whether the compressed model retains held-out performance. This makes geometric memory a hypothesis to test, not a pattern imposed by construction.
+This work extends [*Scientific Productivity as a Random Walk*](https://arxiv.org/abs/2309.04414). I compare models of publication histories to understand how patterns of activity and inactivity contribute to differences in output.
 
 ## Scientific Productivity Pipeline
 
-The reduced models show that history matters, but they do not explain what is being remembered. **Scientific Productivity Pipeline** is a candidate mechanism: a latent stochastic project-pipeline model in which unfinished projects form a hidden inventory and publications are observable completions.
+Publications are the visible results of projects that may take years to finish or may end without a paper. I use simulations to study how the timing of project starts, completions, and abandonment shapes when publications appear.
 
-In the bare model, new projects $N_{t+1}$ enter a latent stock $G_t$. Each unresolved project produces a publication with probability $h$, abandoned with probability $d$, or remains in progress:
+## Neural cellular automata
 
-$$
-G_{t+1}=(1-h-d)G_t+N_{t+1},
-\qquad
-\mathbb{E}[q_{t+1}\mid G_t]=hG_t.
-$$
-
-A project started $\ell$ years ago then contributes in expectation with weight proportional to $(1-h-d)^\ell$. Geometric memory appears as the observable trace of geometric survival in the hidden pipeline.
-
-This bare model is a null, not a finished explanation. Current work tests which additional mechanisms are needed to transmit latent pipeline memory into real publication trajectories: repeated project yields, persistent project starts, shared shifts in completion rates, congestion from finite effort, abandonment, and scholar or field heterogeneity. The aim is a falsifiable family of models whose extensions make distinguishable empirical predictions.
-
-The broader mathematical problem is not limited to science: when can a high-dimensional, partially observed production system be represented by a low-dimensional fading-memory state?
+I study how limits on communication between neighboring cells affect what a neural cellular automaton can learn to grow from a single seed. See [Publications](publications.qmd) for the manuscript in preparation and [Research software](publications.qmd#research-software) for the code.
 
 ## Current outputs
 
@@ -107,19 +28,7 @@ An earlier version of the project was presented by Sam Zhang at the 5th Internat
 ### Reproducible research code
 
 - [DBLP Models Final](https://github.com/crabwife/dblp-models-final) compares generative models of scientific productivity against longitudinal publication data, with simulations, trajectory diagnostics, and figures.
-- [AARC--DBLP comparison](https://github.com/crabwife/AARC-DBLP-comparison): matched 13-year cross-source replication and selection-sensitivity analysis.
+- [AARC--DBLP comparison](https://github.com/crabwife/AARC-DBLP-comparison): comparison of publication histories across data sources.
 - [GitHub profile](https://github.com/crabwife): additional public code, figures, and computational materials.
 
 Restricted AARC data remain on approved UVM systems; public materials contain code and derived results rather than privileged individual-level records.
-
-## Interpretation boundary
-
-The current evidence supports a fading-memory description of scientific productivity. It does not identify a unique causal mechanism, prove that every persistence statistic is exactly geometric, or rule out stable heterogeneity. The purpose of the model sequence is to distinguish those explanations: first establish which observable regularities recur, then determine the smallest latent process capable of producing them jointly.
-
-## Neural cellular automata
-
-This study asks how limits on communication between neighboring cells affect what a neural cellular automaton can learn to grow from a single seed. It compares one-way messages with query–reply protocols, varying message sizes and bit-flip rates and testing image reconstruction on held-out rotations, translations, and colors. See [Publications](publications.qmd) for the manuscript in preparation and [Research software](publications.qmd#research-software) for the code.
-
-## Methods
-
-My work draws on stochastic processes, discrete-time count models, survival and hazard models, autoregressive and state-space representations, bootstrap inference, held-out simulation, model comparison, time-series analysis, computational social science, and complex-systems science.
